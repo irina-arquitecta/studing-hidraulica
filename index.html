@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="pt">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Hidráulica Academy</title>
+    <style>
+        :root {
+            --bg: #f8f6f1;
+            --paper: #fffefa;
+            --ink: #292822;
+            --muted: #78766e;
+            --line: #e8e4dc;
+            --terra: #a34f37;
+            --terra2: #f4e8e1;
+            --green: #426b55;
+            --red: #9a4b43;
+            --serif: Georgia, 'Times New Roman', serif;
+            --sans: system-ui, sans-serif
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.7 var(--serif)
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+            color: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        .top {
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: #faf8f4ed;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 max(calc((100vw - 1220px)/2), 24px);
+            font: 13px var(--sans)
+        }
+
+        .brand {
+            font-weight: 650;
+            letter-spacing: .03em
+        }
+
+        .mark {
+            display: inline-grid;
+            place-items: center;
+            width: 27px;
+            height: 27px;
+            border: 1px solid var(--terra);
+            border-radius: 50%;
+            color: var(--terra);
+            font: italic 16px var(--serif);
+            margin-right: 8px
+        }
+
+        .nav {
+            display: flex;
+            gap: 5px
+        }
+
+        .nav button,
+        .quiet {
+            background: none;
+            border: 0;
+            padding: 9px 11px;
+            border-radius: 8px;
+            color: #69665e;
+            font: 13px var(--sans)
+        }
+
+        .nav button:hover,
+        .nav button.active {
+            background: #eeeae2;
+            color: var(--ink)
+        }
+
+        .shell {
+            max-width: 1220px;
+            margin: auto;
+            padding: 38px 28px;
+            display: grid;
+            grid-template-columns: 210px minmax(0, 780px) 160px;
+            gap: 32px
+        }
+
+        .side {
+            position: sticky;
+            top: 88px;
+            align-self: start;
+            font: 13px var(--sans)
+        }
+
+        .side h4 {
+            font-size: 11px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #99948a;
+            margin: 15px 8px 7px
+        }
+
+        .side button {
+            width: 100%;
+            text-align: left;
+            border: 0;
+            background: none;
+            padding: 8px 10px;
+            border-radius: 7px;
+            color: #5d5a53;
+            font: 13px var(--sans)
+        }
+
+        .side button:hover {
+            background: #eeeae2;
+            color: var(--terra)
+        }
+
+        .right {
+            position: sticky;
+            top: 95px;
+            align-self: start;
+            border-left: 1px solid var(--line);
+            padding: 10px 0 10px 16px;
+            color: var(--muted);
+            font: 12px var(--sans)
+        }
+
+        .content {
+            min-width: 0
+        }
+
+        .eyebrow {
+            font: 11px var(--sans);
+            text-transform: uppercase;
+            letter-spacing: .15em;
+            color: var(--terra)
+        }
+
+        h1 {
+            font: clamp(40px, 6vw, 68px)/1.04 var(--serif);
+            letter-spacing: -.045em;
+            margin: 14px 0 18px
+        }
+
+        h2 {
+            font: 34px/1.18 var(--serif);
+            letter-spacing: -.025em;
+            margin: 36px 0 15px
+        }
+
+        h3 {
+            font: 23px/1.25 var(--serif);
+            margin: 20px 0 10px
+        }
+
+        p {
+            margin: 10px 0 14px;
+            max-width: 740px
+        }
+
+        .lead {
+            font: 20px/1.55 var(--serif);
+            color: #5e5b54;
+            max-width: 720px
+        }
+
+        .muted,
+        .small {
+            color: var(--muted)
+        }
+
+        .small {
+            font: 12px/1.6 var(--sans)
+        }
+
+        .card {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 21px;
+            margin: 15px 0
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px
+        }
+
+        .grid3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px
+        }
+
+        .metric {
+            font: 34px var(--serif)
+        }
+
+        .btn {
+            border: 1px solid #dcd6cc;
+            background: var(--paper);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font: 13px var(--sans)
+        }
+
+        .btn:hover {
+            border-color: var(--terra);
+            color: var(--terra)
+        }
+
+        .primary {
+            background: var(--terra);
+            border-color: var(--terra);
+            color: white
+        }
+
+        .pill {
+            display: inline-block;
+            border-radius: 99px;
+            background: #eeeae2;
+            padding: 4px 9px;
+            font: 11px var(--sans);
+            color: #625f57
+        }
+
+        .pill.terr {
+            background: var(--terra2);
+            color: var(--terra)
+        }
+
+        .progress {
+            height: 5px;
+            background: #e8e3da;
+            border-radius: 9px;
+            overflow: hidden
+        }
+
+        .progress i {
+            display: block;
+            height: 100%;
+            background: var(--terra)
+        }
+
+        .formula {
+            font: 19px/1.7 var(--serif);
+            background: #f2eee7;
+            border-left: 3px solid var(--terra);
+            padding: 15px 18px;
+            margin: 16px 0;
+            border-radius: 0 7px 7px 0;
+            overflow: auto
+        }
+
+        .formula small {
+            display: block;
+            font: 12px/1.6 var(--sans);
+            color: #716d64;
+            margin-top: 5px
+        }
+
+        .note {
+            border: 1px solid #e8d4a5;
+            background: #fbf6e8;
+            border-radius: 9px;
+            padding: 14px 16px;
+            font: 13px/1.65 var(--sans);
+            margin: 16px 0
+        }
+
+        .answer {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .answer input,
+        .search,
+        select {
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: white;
+            min-width: 0
+        }
+
+        .search {
+            width: 100%
+        }
+
+        .lesson-list button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            padding: 15px;
+            border-radius: 9px;
+            margin: 8px 0
+        }
+
+        .lesson-list strong {
+            display: block;
+            font: 17px var(--serif)
+        }
+
+        .lesson-list span {
+            font: 12px var(--sans);
+            color: var(--muted)
+        }
+
+        .svgbox {
+            background: #fffefa;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 12px;
+            overflow: auto
+        }
+
+        .svgbox svg {
+            width: 100%;
+            height: auto;
+            min-width: 400px
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 16px 0
+        }
+
+        .tabs button {
+            border: 1px solid var(--line);
+            background: transparent;
+            border-radius: 99px;
+            padding: 7px 13px;
+            font: 12px var(--sans)
+        }
+
+        .tabs button.active {
+            background: var(--terra);
+            color: white
+        }
+
+        .step {
+            border-top: 1px solid var(--line);
+            padding: 12px 0
+        }
+
+        .step b {
+            color: var(--terra);
+            font: 12px var(--sans);
+            display: block
+        }
+
+        .correct {
+            color: var(--green)
+        }
+
+        .wrong {
+            color: var(--red)
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 14px;
+            margin: 14px 0
+        }
+
+        td,
+        th {
+            border-bottom: 1px solid var(--line);
+            padding: 9px;
+            text-align: left;
+            vertical-align: top
+        }
+
+        th {
+            font: 12px var(--sans);
+            color: #777
+        }
+
+        .callout {
+            font: 14px var(--sans);
+            background: #f0eee9;
+            padding: 14px;
+            border-radius: 9px
+        }
+
+        details summary {
+            cursor: pointer;
+            color: var(--terra);
+            font: 13px var(--sans)
+        }
+
+        .sticky-actions {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0
+        }
+
+        .hide {
+            display: none !important
+        }
+
+        .footer {
+            border-top: 1px solid var(--line);
+            padding: 30px;
+            text-align: center;
+            color: var(--muted);
+            font: 12px var(--sans)
+        }
+
+        @media(max-width:950px) {
+            .shell {
+                grid-template-columns: 185px minmax(0, 1fr)
+            }
+
+            .right {
+                display: none
+            }
+        }
+
+        @media(max-width:650px) {
+            .top {
+                height: auto;
+                min-height: 58px;
+                padding: 10px;
+                align-items: flex-start
+            }
+
+            .brand {
+                font-size: 11px
+            }
+
+            .nav {
+                overflow: auto;
+                max-width: 67vw
+            }
+
+            .nav button {
+                padding: 9px 7px;
+                font-size: 11px
+            }
+
+            .shell {
+                display: block;
+                padding: 25px 16px
+            }
+
+            .side {
+                position: static;
+                display: flex;
+                overflow: auto;
+                margin-bottom: 20px;
+                gap: 3px
+            }
+
+            .side h4 {
+                display: none
+            }
+
+            .side button {
+                white-space: nowrap;
+                width: auto
+            }
+
+            .grid,
+            .grid3 {
+                grid-template-columns: 1fr
+            }
+
+            h2 {
+                font-size: 29px
+            }
+
+            .card {
+                padding: 17px
+            }
+
+            .lead {
+                font-size: 18px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="top">
+        <div class="brand"><span class="mark">H</span>HIDRÁULICA ACADEMY</div>
+        <nav class="nav"><button data-page="home">Início</button><button data-page="course">Programa</button><button
+                data-page="practice">Laboratório</button><button data-page="exam">Avaliações</button><button
+                data-page="reference">Consulta</button></nav>
+    </header>
+    <div id="app"></div>
+    <footer class="footer">HIDRÁULICA ACADEMY · caderno de estudo baseado no material fornecido · <a
+            href="Curso_Intensivo_Hidraulica.pdf" target="_blank">Abrir caderno PDF</a></footer>
+    <script>
+        const lessons = [
+            { id: 'base', mod: '01 · Fundamentos', title: 'Ler uma instalação predial', time: '12 min', pages: '1–5, 13–14, 23–24, 28, 31', tag: 'apontamentos', objectives: ['Distinguir abastecimento e drenagem.', 'Identificar origem, armazenamento, distribuição e aparelhos.', 'Comparar sistemas directo, indirecto e misto.'], prereq: 'Unidades de comprimento e leitura de esquemas.', intuition: 'Uma casa funciona como uma rede de ruas: entrada, tubagens e destinos. Primeiro descubra a função e o caminho, depois calcule.', theory: 'As páginas apresentam instalações prediais, sistemas directo/indirecto/misto, reservatórios e componentes sanitários. No sistema directo a rede pública alimenta aparelhos; no indirecto há reservação intermédia; no misto combinam-se soluções. A decisão depende de pressão e continuidade da rede, cotas, ocupação, manutenção e requisitos locais. Abastecimento fornece água, geralmente sob pressão; drenagem recolhe efluentes, habitualmente por gravidade.', math: 'Abastecimento: origem → entrada → reservatório (se previsto) → distribuição → aparelho.\nDrenagem: aparelho → ramal → colector → destino.', example: { title: 'Escolher sistema', text: 'Edifício com rede pública intermitente e aparelhos acima da entrada.', steps: ['Dados: serviço intermitente; cotas dos aparelhos superiores.', 'Avaliar armazenamento e carga disponível.', 'Reservação intermédia pode assegurar disponibilidade; a cota do reservatório determina se existe carga suficiente.', 'Sem cotas e caudais não se dimensiona bomba nem reservatório.'], result: 'Solução conceptual indirecta a verificar com cotas e regulamento.' }, errors: ['Confundir armazenamento com pressão suficiente.', 'Misturar abastecimento com drenagem.', 'Escolher sistema sem verificar continuidade e cotas.'], check: ['Quando é útil o sistema indirecto?', 'Por que marcar cotas no esquema?', 'Indique três componentes em sequência.'], sourceNote: 'Temas visíveis nas páginas indicadas; legendas pequenas de alguns esquemas não são recuperáveis.' },
+            { id: 'units', mod: '01 · Fundamentos', title: 'Unidades e método de resolução', time: '15 min', pages: 'várias', tag: 'complemento didáctico', objectives: ['Converter unidades SI.', 'Verificar coerência dimensional.', 'Organizar cálculo em etapas.'], prereq: 'Aritmética e área do círculo.', intuition: 'Uma conversão esquecida altera um resultado por factores de mil ou de um milhão. Unidades fazem parte da equação.', theory: 'SI: comprimento m, área m², volume m³, tempo s, caudal m³/s, velocidade m/s, pressão Pa. 1 m³=1000 L; 1 min=60 s; 1 h=3600 s; 1 dia=86400 s; 1 mm=0,001 m; 1 kPa=1000 Pa. Converter antes de substituir.', math: 'Q=V/t → [Q]=m³/s.\n1 mm² = 10⁻⁶ m² (a unidade também fica ao quadrado).', example: { title: 'Conversão de caudal', text: '18 L em 30 s. Determine Q em m³/s e L/min.', steps: ['V=18 L=0,018 m³; t=30 s.', 'Q=V/t=0,018/30=0,0006 m³/s.', 'L/min: 18/30×60=36 L/min.', 'Verificação: 0,0006×1000×60=36 L/min.'], result: 'Q=6,0×10⁻⁴ m³/s=36 L/min.' }, errors: ['Converter apenas uma das grandezas.', 'Usar mm na área sem converter.', 'Arredondar passos intermédios.'], check: ['Converta 2,4 m³ em L.', 'Converta 45 L/min em m³/s.', 'Que unidade tem Q/A?'], sourceNote: 'Revisão matemática complementar necessária para interpretar os cálculos dos apontamentos.' },
+            { id: 'consumption', mod: '02 · Procura e caudal', title: 'População, consumo e procura', time: '18 min', pages: '5–10, 13, 20, 26, 29–32', tag: 'fonte + complemento', objectives: ['Relacionar população e procura diária.', 'Calcular caudal médio.', 'Distinguir procura média de ponta.'], prereq: 'Conversões de volume e tempo.', intuition: 'O volume diário é a quantidade total. Dividi-lo por 24 horas produz uma média, não o pico da manhã.', theory: 'Os apontamentos apresentam consumo per capita, população e caudais. Alguns valores manuscritos não são seguros. Multiplicar população pelo consumo unitário dá volume diário. Dividir por 86400 s/dia dá caudal médio em m³/s. Factores de ponta dependem do método da cadeira e não devem ser presumidos.', math: 'Vd [m³/dia] = N q / 1000 (q em L/(pessoa·dia))\nQm = Vd/86400 [m³/s]', example: { title: 'Procura diária', text: '24 ocupantes, 150 L/(pessoa·dia). Calcule volume diário e caudal médio.', steps: ['Vd=24×150=3600 L/dia.', 'Vd=3,6 m³/dia.', 'Qm=3,6/86400=0,00004167 m³/s.', 'Em L/s: 0,0417 L/s.'], result: 'Vd=3,60 m³/dia; Qm=4,17×10⁻⁵ m³/s.' }, errors: ['Tomar exemplo como valor normativo universal.', 'Confundir médio e ponta.', 'Esquecer conversão L→m³.'], check: ['Defina consumo e caudal.', 'Por que a média não descreve o pico?', 'Vd para 10 pessoas a 120 L/(p·dia)?'], sourceNote: 'Consumo/população e cálculos nas páginas indicadas; alguns valores de referência não confirmados.' },
+            { id: 'flow', mod: '02 · Procura e caudal', title: 'Caudal e continuidade em ramificações', time: '20 min', pages: '6–10, 20, 26, 29–32', tag: 'fonte + complemento', objectives: ['Usar Q=V/t e Q=Av.', 'Aplicar conservação de caudal num nó.', 'Calcular velocidade média.'], prereq: 'Conversões, círculo e unidades.', intuition: 'Um tubo estreito pode transportar o mesmo caudal que um largo, mas a água precisa de se deslocar mais depressa.', theory: 'Caudal volumétrico é volume que passa por tempo. Para fluido incompressível em regime permanente, o caudal de entrada num nó é igual à soma dos caudais de saída. Em troço sem derivações, Q constante. Q=Av usa velocidade média e área interna.', math: 'Q=V/t ; Q=Av ; ΣQentrada=ΣQsaída\nA=πD²/4 ; v=4Q/(πD²)', example: { title: 'Velocidade em tubo', text: 'Q=0,00050 m³/s; D interno=25 mm. Calcule v.', steps: ['D=0,025 m.', 'A=π(0,025)²/4=0,0004909 m².', 'v=0,00050/0,0004909=1,019 m/s.', 'Unidade: (m³/s)/m²=m/s.', 'Se ramo retira 0,00015 m³/s, jusante Q=0,00035 m³/s.'], result: 'v≈1,02 m/s; Q jusante=0,00035 m³/s.' }, errors: ['Usar diâmetro externo.', 'Não actualizar caudal após derivação.', 'Confundir velocidade local e média.'], check: ['O que se conserva num nó?', 'Se D duplicar com Q fixo, como varia v?', 'Calcule v para Q=0,0003 m³/s e D=20 mm.'], sourceNote: 'Cálculos de caudal/velocidade repetidos; alguns resultados manuscritos pouco nítidos.' },
+            { id: 'storage', mod: '03 · Reservação', title: 'Reservatórios e volume de autonomia', time: '18 min', pages: '11–19, 25', tag: 'fonte + complemento', objectives: ['Distinguir volume útil e geométrico.', 'Estimar volume para autonomia declarada.', 'Identificar dados normativos em falta.'], prereq: 'Consumo diário e conversão de unidades.', intuition: 'Um reservatório é uma reserva que equilibra entrada e procura. O volume depende do consumo e autonomia, mas requisitos adicionais vêm de norma/projecto.', theory: 'Os apontamentos incluem reservatórios, níveis e cálculos de volume; parte dos factores é ilegível. V=NqT/1000 estima a parcela de consumo com q em L/(p·dia). Não substitui dimensionamento normativo completo. Volume geométrico não é todo necessariamente útil.', math: 'Vref = N q T / 1000\nV [m³], N [pessoas], q [L/(p·dia)], T [dia]', example: { title: 'Autonomia', text: '30 utilizadores, q=140 L/(p·dia), T=1,5 dia.', steps: ['V=30×140×1,5=6300 L.', 'V=6300/1000=6,30 m³.', 'Unidades deixam litros; dividir por 1000.', 'Ajustar reservas especiais apenas por critério confirmado.'], result: 'Volume de referência 6,30 m³.' }, errors: ['Esquecer conversão de litros.', 'Confundir volume total com útil.', 'Inventar parcela normativa.'], check: ['O que distingue volume geométrico e útil?', 'Calcule para N=16, q=125, T=2 dias.', 'Que dados faltam para projecto final?'], sourceNote: 'Desenhos e cálculos em p. 11–19 e 25; factores manuscritos não confirmados.' },
+            { id: 'pipes', mod: '04 · Tubagens', title: 'Diâmetro, velocidade e verificação', time: '22 min', pages: '6–10, 20–22, 26–27, 29–32', tag: 'fonte + complemento', objectives: ['Deduzir diâmetro preliminar.', 'Recalcular velocidade com diâmetro comercial.', 'Explicar verificações seguintes.'], prereq: 'Continuidade, círculo e SI.', intuition: 'Diâmetro pequeno eleva velocidade e tende a elevar perdas; diâmetro maior custa espaço e material. A conta inicial não encerra o projecto.', theory: 'Da continuidade Q=Av e área circular A=πD²/4, isolamos D=√(4Q/(πv)). A velocidade-alvo deve vir do critério de projecto; depois escolher diâmetro comercial interno e verificar velocidade, pressão e perdas. Diâmetro nominal pode diferir do interno.', math: 'D=√(4Q/(πv)) ; v=4Q/(πD²)\nD [m]; Q [m³/s]; v [m/s]', example: { title: 'Diâmetro preliminar', text: 'Q=0,00080 m³/s; v-alvo=1,0 m/s.', steps: ['D=√[4×0,00080/(π×1)].', '4Q/πv=0,001019.', 'D=√0,001019=0,03192 m=31,9 mm.', 'Seleccionar diâmetro comercial interno e recalcular.', 'Verificar perdas e pressão residual com dados de projecto.'], result: '31,9 mm é preliminar; não assumir como diâmetro nominal final.' }, errors: ['Misturar mm e m.', 'Não verificar depois do arredondamento.', 'Assumir velocidade admissível universal.'], check: ['Deduza D a partir de Q=Av.', 'Resolva D para Q=0,001, v=1,2.', 'Por que verificar diâmetro comercial?'], sourceNote: 'Dimensionamento e tabelas visíveis; limites exactos não legíveis.' },
+            { id: 'pressure', mod: '05 · Carga e pressão', title: 'Pressão, cotas e perdas', time: '23 min', pages: '14–22, 26, 30–32', tag: 'fonte + complemento', objectives: ['Distinguir pressão de carga.', 'Calcular pressão estática.', 'Ler balanço de energia de modo conceptual.'], prereq: 'Pressão, altura, densidade e SI.', intuition: 'A água elevada tem energia disponível. Tubos e acessórios dissipam parte dessa energia antes de chegar ao ponto de consumo.', theory: 'Pressão é força/área [Pa]; carga é energia por peso expressa em altura [m]. Em repouso p=ρgh. Em escoamento, cota, pressão e velocidade contribuem para carga; perdas dissipam energia. Os apontamentos mostram verificações de cotas, pressões e perdas, mas certas expressões e coeficientes não são legíveis. A equação energética indicada é complemento, não substituição silenciosa do método do professor.', math: 'p=ρgh (hidrostática)\nz₁+p₁/(ρg)+v₁²/(2g)=z₂+p₂/(ρg)+v₂²/(2g)+hL (complemento)', example: { title: 'Pressão de coluna estática', text: 'h=8 m; ρ=1000 kg/m³; g=9,81 m/s².', steps: ['p=ρgh.', 'p=1000×9,81×8=78480 Pa.', 'p=78,48 kPa.', 'Dimensão: kg/m³×m/s²×m=Pa.', 'Rede real exige perdas e cotas.'], result: 'Pressão ideal 78,5 kPa sem perdas.' }, errors: ['Ignorar cota do ponto.', 'Somar perdas como ganho.', 'Confundir estática com residual.'], check: ['O que é carga?', 'O que representa hL?', 'Que dados são precisos para perda real?'], sourceNote: 'Esquemas e cálculos de cota/pressão, porém método e coeficientes não confirmados.' },
+            { id: 'drain', mod: '06 · Drenagem', title: 'Evacuação e componentes sanitários', time: '14 min', pages: '23–24, 28', tag: 'fonte + complemento', objectives: ['Distinguir redes de abastecimento e evacuação.', 'Reconhecer ramal, colector, ventilação e fecho hídrico.', 'Saber quando consultar tabelas.'], prereq: 'Leitura de esquema e gravidade.', intuition: 'Drenagem não é uma rede potável ao contrário: transporta efluentes, ar e sólidos, normalmente com declive e escoamento parcial.', theory: 'Nas páginas finais surgem componentes sanitários, evacuação e caixas. Em sistemas usuais, ventilação limita variações de pressão; fecho hídrico evita passagem de odores; acessos permitem limpeza. Diâmetros/declives dependem de aparelho e norma. As tabelas não foram legíveis com segurança.', math: 'Percurso funcional: aparelho → ramal → colector → destino. Declives e diâmetros: confirmar na norma.', example: { title: 'Diagnóstico de traçado', text: 'Ramal tem contradeclive e não tem acesso de limpeza num troço longo.', steps: ['Contradeclive pode criar retenção.', 'Ausência de acesso dificulta desobstrução.', 'Rever declive contínuo, ventilação e acessibilidade.', 'Não fixar valor numérico de declive sem tabela normativa.'], result: 'Corrigir traçado e confirmar dimensões na norma aplicável.' }, errors: ['Aplicar fórmula de tubo pressurizado sem hipótese.', 'Omitir ventilação/fecho hídrico.', 'Usar diâmetro sem norma.'], check: ['Função do fecho hídrico?', 'Por que prever acesso?', 'Regime usual de drenagem?'], sourceNote: 'Sistemas e componentes aparecem nas p. 23–24 e 28; tabelas numéricas incertas.' }
+        ];
+        const formulaData = [{ name: 'Caudal', expr: 'Q=V/t', desc: 'Volume por intervalo de tempo.', vars: 'Q [m³/s], V [m³], t [s]', use: 'Caudal médio.', page: 'Apoio aos cálculos p. 6–10.' }, { name: 'Continuidade', expr: 'Q=Av', desc: 'Caudal pela secção.', vars: 'Q [m³/s], A [m²], v [m/s]', use: 'Incompressível, velocidade média.', page: 'Cálculos de rede, várias páginas.' }, { name: 'Área circular', expr: 'A=πD²/4', desc: 'Área interior do tubo.', vars: 'A [m²], D interno [m]', use: 'Secção circular.', page: 'Exercícios de tubagem.' }, { name: 'Diâmetro', expr: 'D=√(4Q/(πv))', desc: 'Rearranjo da continuidade.', vars: 'D [m], Q [m³/s], v [m/s]', use: 'Estimativa preliminar; verificar depois.', page: 'Dimensionamento p. 6–10, 20–32.' }, { name: 'Consumo diário', expr: 'Vd=Nq/1000', desc: 'Procura diária.', vars: 'Vd [m³/dia], N [pessoas], q [L/(p·dia)]', use: 'Estimativa de consumo.', page: 'Consumo/população p. 5–10 etc.' }, { name: 'Autonomia', expr: 'V=NqT/1000', desc: 'Estimativa de armazenamento.', vars: 'V [m³], N [pessoas], q [L/(p·dia)], T [dia]', use: 'Parcela de consumo; não norma completa.', page: 'Reservatórios p. 11–19, 25.' }, { name: 'Pressão estática', expr: 'p=ρgh', desc: 'Pressão de coluna em repouso.', vars: 'p [Pa], ρ [kg/m³], g [m/s²], h [m]', use: 'Fluido em repouso.', page: 'Complemento aos esquemas p. 14–22.' }];
+        const exercises = [{ id: 'e1', mode: 'Aprender', level: 'Básico', topic: 'Caudal', q: 'Passam 0,72 m³ em 6 min. Determine Q em m³/s.', answer: .002, tol: .00002, unit: 'm³/s', steps: ['t=6×60=360 s.', 'Q=0,72/360=0,002 m³/s.'], why: 'Caudal é volume por tempo.' }, { id: 'e2', mode: 'Praticar', level: 'Intermédio', topic: 'Velocidade', q: 'Q=0,0004 m³/s; D interno=20 mm. Determine v em m/s.', answer: 1.273, tol: .015, unit: 'm/s', steps: ['D=0,020 m.', 'A=πD²/4=3,142×10⁻⁴ m².', 'v=Q/A=1,273 m/s.'], why: 'Converta o diâmetro antes de calcular.' }, { id: 'e3', mode: 'Praticar', level: 'Básico', topic: 'Reservação', q: '12 pessoas, 125 L/(p·dia), autonomia 2 dias. Volume em m³?', answer: 3, tol: .01, unit: 'm³', steps: ['V=12×125×2=3000 L.', 'V=3 m³.'], why: 'Estimativa de consumo para autonomia.' }, { id: 'e4', mode: 'Desafio', level: 'Avançado', topic: 'Rede', q: 'Qentrada=0,0012; derivação=0,00045 m³/s; Djus=30 mm. Calcule v jusante.', answer: 1.061, tol: .025, unit: 'm/s', steps: ['Qjus=0,0012−0,00045=0,00075 m³/s.', 'A=π(0,030)²/4=7,069×10⁻⁴ m².', 'v=0,00075/A=1,061 m/s.'], why: 'Balanço nodal seguido de continuidade.' }, { id: 'e5', mode: 'Corrigir erros', level: 'Intermédio', topic: 'Unidades', q: 'A solução diz 490,9 mm² = 490,9 m². Qual é v para Q=0,0005 m³/s e D=25 mm?', answer: 1.019, tol: .02, unit: 'm/s', steps: ['490,9 mm²=4,909×10⁻⁴ m².', 'v=0,0005/(4,909×10⁻⁴)=1,019 m/s.'], why: 'A conversão incorrecta dá erro de 10⁶ na área.' }, { id: 'e6', mode: 'Aprender', level: 'Básico', topic: 'Pressão', q: 'Pressão em kPa para coluna de 5 m; ρ=1000, g=9,81.', answer: 49.05, tol: .5, unit: 'kPa', steps: ['p=1000×9,81×5=49050 Pa.', 'p=49,05 kPa.'], why: 'Pressão hidrostática ideal.' }];
+        const exams = [{ name: 'Modelo A · Fundamentos', min: 35, questions: [{ t: 'Unidade SI de caudal?', opts: ['m²/s', 'm³/s', 'm/s'], a: 1, topic: 'Caudal', why: 'Volume/tempo.' }, { t: 'Sistema indirecto inclui:', opts: ['armazenamento intermédio', 'nenhuma tubagem', 'sempre torneira directa'], a: 0, topic: 'Sistemas', why: 'Reservação intermédia.' }, { t: 'Q=0,0003 m³/s; D=20 mm. Velocidade?', num: .955, tol: .02, unit: 'm/s', topic: 'Velocidade', why: 'A=πD²/4; v=Q/A.' }, { t: '8 pessoas, q=150 L/(p·dia), T=1,5 dia. V?', num: 1.8, tol: .02, unit: 'm³', topic: 'Reservação', why: 'V=NqT/1000.' }] }, { name: 'Modelo B · Reserva e pressão', min: 40, questions: [{ t: 'Em p=ρgh, h é:', opts: ['área', 'altura da coluna', 'caudal'], a: 1, topic: 'Pressão', why: 'Altura vertical.' }, { t: 'Num nó sem acumulação conserva-se:', opts: ['velocidade', 'balanço de caudais', 'diâmetro'], a: 1, topic: 'Continuidade', why: 'Conservação de massa.' }, { t: 'h=7 m. Pressão em kPa (ρ=1000; g=9,81)?', num: 68.67, tol: .5, unit: 'kPa', topic: 'Pressão', why: 'p=ρgh.' }, { t: '30 pessoas, 130 L/(p·dia), 2 dias. Volume?', num: 7.8, tol: .05, unit: 'm³', topic: 'Reservação', why: '30×130×2/1000.' }] }, { name: 'Modelo C · Redes', min: 45, questions: [{ t: 'Continuidade: velocidade é', opts: ['Q×A', 'Q/A', 'A/Q'], a: 1, topic: 'Tubagens', why: 'Q=Av.' }, { t: 'Drenagem habitual:', opts: ['gravidade e escoamento parcial', 'sempre tubo cheio sob pressão', 'sem ventilação'], a: 0, topic: 'Drenagem', why: 'Regime usual por gravidade.' }, { t: 'Q=0,0008 m³/s; v=1. Diâmetro preliminar em mm?', num: 31.9, tol: .5, unit: 'mm', topic: 'Tubagens', why: 'D=√(4Q/πv).' }, { t: 'Qentrada=0,0011; saída=0,0004 m³/s. Qjus em L/s?', num: .7, tol: .02, unit: 'L/s', topic: 'Continuidade', why: 'Diferença de caudais.' }] }];
+        let state = JSON.parse(localStorage.getItem('ha-state') || '{"done":{},"scores":[],"attempts":[]}'), page = 'home', lessonId = 'base', labMode = 'Todos', examIndex = 0, examStart = 0, tick = null;
+        function save() { localStorage.setItem('ha-state', JSON.stringify(state)) } function esc(s) { return String(s).replace(/[&<>"']/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[x])) } function nav(p) { page = p; render() } function progress() { return Math.round(Object.values(state.done).filter(Boolean).length / lessons.length * 100) } function shell(main, side = '', right = '') { return `<div class="shell"><aside class="side">${side}</aside><main class="content">${main}</main><aside class="right">${right}</aside></div>` } function sidebar() { return `<h4>Aprender</h4><button onclick="nav('home')">Visão geral</button><button onclick="nav('course')">Módulos e aulas</button><h4>Praticar</h4><button onclick="nav('practice')">Laboratório</button><button onclick="nav('simulator')">Simulador</button><h4>Avaliar</h4><button onclick="nav('exam')">Simulados</button><button onclick="nav('reference')">Consulta rápida</button>` }
+        function render() { document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.page === page)); let out = page === 'home' ? home() : page === 'course' ? course() : page === 'lesson' ? lesson() : page === 'practice' ? practice() : page === 'simulator' ? simulator() : page === 'exam' ? exam() : reference(); document.getElementById('app').innerHTML = shell(out, sidebar(), page === 'lesson' ? '<b>NESTA AULA</b><p>Objectivos · teoria · exemplo · revisão</p>' : ''); if (page === 'simulator') { calcSim(); calcStorage(); calcPressure() } window.scrollTo(0, 0) }
+        function home() { let next = lessons.find(l => !state.done[l.id]) || lessons[0]; return `<div class="eyebrow">Curso intensivo · preparação de avaliação</div><h1>Hidráulica,<br>com método.</h1><p class="lead">Compreender redes prediais, caudais, reservação e dimensionamento — e treinar até resolver com autonomia.</p><div class="note"><b>Auditoria da fonte:</b> 32 páginas fotografadas. Identificados sistemas prediais, consumo/caudais, reservatórios, tubagens/velocidade, pressão/cotas e drenagem. Valores, fórmulas ou tabelas pouco nítidos foram assinalados como não confirmados; não foram inventados.</div><div class="grid"><div class="card"><span class="eyebrow">Progresso</span><div class="metric">${progress()}%</div><div class="progress"><i style="width:${progress()}%"></i></div><p class="small">${Object.values(state.done).filter(Boolean).length}/${lessons.length} aulas concluídas</p></div><div class="card"><span class="eyebrow">Retomar</span><h3>${esc(next.title)}</h3><p class="small">${next.mod} · ${next.time}</p><button class="btn primary" onclick="openLesson('${next.id}')">Continuar →</button></div></div><h2>Plano de 48 horas</h2><div class="grid"><div class="card"><b>Dia 1 · construir bases</b><p>75 min sistemas e esquemas; 100 min unidades, procura, caudal e continuidade; 60 min reservação com recuperação activa.</p></div><div class="card"><b>Dia 2 · aplicar e recuperar</b><p>100 min diâmetros/velocidade; 75 min pressão, perdas e drenagem; 60 min simulado; 30 min formulário e correcção dos erros.</p></div></div><div class="row"><button class="btn primary" onclick="nav('course')">Começar</button><button class="btn" onclick="nav('reference')">Fórmulas</button><button class="btn" onclick="nav('exam')">Simulado</button></div><h2>Programa em seis módulos</h2><p>Dependências: SI → caudal → reservação/tubagens → pressão e redes → drenagem.</p>` }
+        function course() { let groups = {}; lessons.forEach(l => (groups[l.mod] ??= []).push(l)); return `<div class="eyebrow">Mapa de aprendizagem</div><h1 style="font-size:50px">Programa do curso</h1><p class="lead">${lessons.length} unidades curtas e sequenciadas. Cada aula diferencia apontamentos, explicação complementar e incerteza da fonte.</p>${Object.entries(groups).map(([m, ls], i) => `<section class="card"><span class="pill">MÓDULO 0${i + 1}</span><h2 style="font-size:27px">${esc(m.split('· ')[1])}</h2><div class="lesson-list">${ls.map(l => `<button onclick="openLesson('${l.id}')"><strong>${esc(l.title)} ${state.done[l.id] ? '✓' : ''}</strong><span>${l.time} · páginas ${l.pages} · ${l.tag}</span></button>`).join('')}</div></section>`).join('')}<div class="note">Confirme com o docente os factores de ponta, consumos normativos, limites de velocidade, diâmetros e declives que não se conseguem ler nas fotografias.</div>` }
+        function openLesson(id) { lessonId = id; page = 'lesson'; render() } function complete(id) { state.done[id] = true; save(); render() } function lesson() { let l = lessons.find(x => x.id === lessonId), i = lessons.indexOf(l); return `<div class="eyebrow">${l.mod} · ${l.time} · fonte: p. ${l.pages}</div><h1 style="font-size:48px">${esc(l.title)}</h1><span class="pill terr">${esc(l.tag)}</span><h2>Objectivos de aprendizagem</h2><div class="card"><ul>${l.objectives.map(x => `<li>${esc(x)}</li>`).join('')}</ul><b>Pré-requisitos:</b> ${esc(l.prereq)}</div><h2>Intuição e teoria</h2><p class="lead">${esc(l.intuition)}</p><p>${esc(l.theory)}</p><div class="formula">${esc(l.math).replaceAll('\n', '<br>')}<small>Use unidades SI coerentes. Relações complementares são identificadas como tal.</small></div><div class="note"><b>Proveniência e legibilidade.</b> ${esc(l.sourceNote)}</div><h2>Diagrama técnico</h2>${diagram(l.id)}<h2>Exemplo resolvido · ${esc(l.example.title)}</h2><div class="card"><p><b>Problema.</b> ${esc(l.example.text)}</p><p><b>Dados:</b> os valores do enunciado. <b>Incógnita:</b> resultado solicitado.</p>${l.example.steps.map((s, j) => `<div class="step"><b>PASSO ${j + 1}</b>${esc(s)}</div>`).join('')}<div class="callout"><b>Resultado e interpretação:</b> ${esc(l.example.result)}</div><p class="small">Verifique dimensionalmente: a unidade final deve corresponder à grandeza pedida.</p></div><h2>Erros frequentes</h2><ul>${l.errors.map(e => `<li>${esc(e)}</li>`).join('')}</ul><h2>Verificação de aprendizagem</h2>${l.check.map((q, j) => `<details class="card"><summary>${j + 1}. ${esc(q)}</summary><p class="small">Pista: escolha o princípio físico antes de substituir valores; escreva as unidades e avalie a ordem de grandeza.</p></details>`).join('')}<button class="btn primary" onclick="complete('${l.id}')">${state.done[l.id] ? 'Concluída ✓' : 'Marcar aula concluída'}</button><div class="sticky-actions"><button class="btn" onclick="openLesson('${lessons[Math.max(i - 1, 0)].id}')">← Anterior</button><button class="btn" onclick="openLesson('${lessons[(i + 1) % lessons.length].id}')">Próxima →</button></div>` }
+        function diagram(id) { let labels = id === 'storage' ? ['Entrada', 'Reservatório', 'nível útil', 'Saída'] : id === 'pressure' ? ['Superfície livre', 'h', 'p=ρgh'] : id === 'flow' || id === 'pipes' ? ['Q₁, D₁', 'Q₂, D₂', 'Qramal', 'Q₁=Q₂+Qramal'] : ['Rede pública', 'Reservatório', 'Aparelhos']; return `<div class="svgbox"><svg viewBox="0 0 700 190" role="img" aria-label="Diagrama esquemático hidráulico"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L0 6L7 3z" fill="#a34f37"/></marker></defs><path d="M65 95H625" stroke="#617c78" stroke-width="16" stroke-linecap="round"/><path d="M365 95V155" stroke="#617c78" stroke-width="13"/><path d="M95 95H250M400 95H560M365 112V145" stroke="#a34f37" stroke-width="3" marker-end="url(#arr)"/><rect x="270" y="55" width="100" height="80" fill="#e7f0ed" stroke="#555"/><text x="90" y="67" font-size="17">${labels[0]}</text><text x="278" y="100" font-size="14">${labels[1]}</text><text x="480" y="67" font-size="17">${labels[2]}</text><text x="385" y="160" font-size="15">${labels[3] || ''}</text></svg><p class="small">Diagrama original, conceptual e não à escala. As dimensões e critérios dependem do projecto.</p></div>` }
+        function practice() { let list = exercises.filter(e => labMode === 'Todos' || e.mode === labMode); return `<div class="eyebrow">Prática deliberada</div><h1 style="font-size:50px">Laboratório de exercícios</h1><p class="lead">Quatro modos para transformar reconhecimento em competência: pistas graduais, prática sem solução imediata, desafios integradores e diagnóstico de erros.</p><div class="tabs">${['Todos', 'Aprender', 'Praticar', 'Desafio', 'Corrigir erros'].map(x => `<button class="${x === labMode ? 'active' : ''}" onclick="labMode='${x}';render()">${x}</button>`).join('')}</div>${list.map(e => `<article class="card"><div class="row"><span class="pill">${e.mode}</span><span class="pill terr">${e.level}</span><span class="small">${e.topic}</span></div><h3>${esc(e.q)}</h3><div class="answer"><input id="ans-${e.id}" type="number" step="any" placeholder="valor numérico"><input id="unit-${e.id}" placeholder="unidade (ex.: m/s)" style="width:150px"><button class="btn primary" onclick="grade('${e.id}')">Verificar resposta</button></div><p id="feedback-${e.id}" class="small"></p><details style="margin-top:12px"><summary>Ver resolução completa</summary>${e.steps.map((s, i) => `<div class="step"><b>ETAPA ${i + 1}</b>${esc(s)}</div>`).join('')}<p><b>Raciocínio:</b> ${esc(e.why)}</p><p><b>Resposta:</b> ${e.answer} ${esc(e.unit)}</p></details></article>`).join('')}<h2>Histórico de tentativas</h2><div class="card">${state.attempts.length ? state.attempts.slice(-8).reverse().map(a => `<p class="small">${esc(a.topic)} · ${a.ok ? 'Correcta' : 'Rever'} · ${esc(a.when)}</p>`).join('') : 'Ainda sem tentativas. As respostas ficam guardadas neste dispositivo.'}</div>` }
+        function grade(id) { let e = exercises.find(x => x.id === id), v = Number(document.getElementById('ans-' + id).value), u = document.getElementById('unit-' + id).value.trim().toLowerCase(); let unitOk = u === e.unit.toLowerCase() || (!u && false), ok = Number.isFinite(v) && Math.abs(v - e.answer) <= e.tol && unitOk; let f = document.getElementById('feedback-' + id); f.className = 'small ' + (ok ? 'correct' : 'wrong'); f.innerHTML = ok ? 'Correcto: valor e unidade aceites.' : `Ainda não. ${Number.isFinite(v) && Math.abs(v - e.answer) <= e.tol ? 'O valor está dentro da tolerância, mas confirma a unidade.' : 'Reveja as conversões e o princípio físico.'} <span>Resultado esperado: ${e.answer} ${esc(e.unit)}</span>`; state.attempts.push({ topic: e.topic, ok, when: new Date().toLocaleString('pt-PT') }); save() }
+        function simulator() { return `<div class="eyebrow">Exploração numérica</div><h1 style="font-size:50px">Simulador de cálculos</h1><p class="lead">Altera os dados e acompanha a resposta instantaneamente. Modelos restritos às relações fundamentais apresentadas no curso.</p><div class="card"><span class="pill terr">Tubagem · continuidade</span><h2 style="font-size:28px">Caudal, diâmetro e velocidade</h2><div class="grid"><label>Caudal Q (L/s)<input class="search" id="simQ" type="number" min="0.001" step="0.01" value="0.50" oninput="calcSim()"></label><label>Diâmetro interno D (mm)<input class="search" id="simD" type="number" min="1" step="1" value="25" oninput="calcSim()"></label></div><div class="formula" id="simResult"></div><p class="small">Não interpreta automaticamente se a velocidade é admissível: esse limite depende do critério de projecto do curso/norma.</p></div><div class="card"><span class="pill terr">Reservação · estimativa</span><h2 style="font-size:28px">População, consumo e autonomia</h2><div class="grid3"><label>População N<input class="search" id="simN" type="number" min="1" value="24" oninput="calcStorage()"></label><label>Consumo q (L/p·dia)<input class="search" id="simC" type="number" min="1" value="150" oninput="calcStorage()"></label><label>Autonomia T (dias)<input class="search" id="simT" type="number" min="0.1" step="0.1" value="1" oninput="calcStorage()"></label></div><div class="formula" id="simStorage"></div><p class="small">Estimativa de consumo útil, não dimensionamento normativo final. Acrescentar parcelas só com critério confirmado.</p></div><div class="card"><span class="pill terr">Pressão hidrostática</span><h2 style="font-size:28px">Altura de coluna de água</h2><label>Altura h (m)<input class="search" id="simH" type="number" min="0" step="0.1" value="8" oninput="calcPressure()"></label><div class="formula" id="simPressure"></div><p class="small">Complemento académico: água, ρ≈1000 kg/m³; g=9,81 m/s²; fluido em repouso.</p></div>` }
+        function calcSim() { let q = Number(document.getElementById('simQ')?.value || 0) / 1000, d = Number(document.getElementById('simD')?.value || 0) / 1000, a = Math.PI * d * d / 4, v = a ? q / a : 0; let el = document.getElementById('simResult'); if (el) el.innerHTML = `A = πD²/4 = ${a.toExponential(4)} m²<br>v = Q/A = ${v.toFixed(3)} m/s<br><small>Com estes valores, duplicar Q duplica v; duplicar D reduz v para um quarto (Q fixo).</small>` } function calcStorage() { let n = Number(document.getElementById('simN')?.value || 0), c = Number(document.getElementById('simC')?.value || 0), t = Number(document.getElementById('simT')?.value || 0), v = n * c * t / 1000; let e = document.getElementById('simStorage'); if (e) e.innerHTML = `V = NqT/1000 = ${v.toFixed(2)} m³<br><small>Corresponde a ${(v * 1000).toFixed(0)} L de consumo de referência.</small>` } function calcPressure() { let h = Number(document.getElementById('simH')?.value || 0), p = 1000 * 9.81 * h; let e = document.getElementById('simPressure'); if (e) e.innerHTML = `p = ρgh = ${p.toFixed(0)} Pa = ${(p / 1000).toFixed(2)} kPa<br><small>Pressão ideal, antes de perdas e cotas da instalação.</small>` }
+        function reference() { return `<div class="eyebrow">Consulta rápida</div><h1 style="font-size:50px">Biblioteca de fórmulas</h1><p class="lead">Pesquisa por nome, símbolo ou assunto. Cada relação inclui significado, domínio e proveniência.</p><input class="search" id="formulaSearch" placeholder="Pesquisar: caudal, Q, pressão…" oninput="filterFormulas()"><div id="formulaList">${formulaData.map((f, i) => formulaCard(f, i)).join('')}</div><h2>Conversões e constantes</h2><table><tr><th>Grandeza</th><th>Relação</th></tr><tr><td>Volume</td><td>1 m³ = 1000 L; 1 L = 10⁻³ m³</td></tr><tr><td>Tempo</td><td>1 min = 60 s; 1 h = 3600 s; 1 dia = 86400 s</td></tr><tr><td>Pressão</td><td>1 kPa = 1000 Pa</td></tr><tr><td>Comprimento</td><td>1 mm = 10⁻³ m</td></tr><tr><td>Água e gravidade</td><td>ρ≈1000 kg/m³; g≈9,81 m/s² (valores complementares)</td></tr></table><h2>Glossário</h2><div class="grid"><div class="card"><b>Caudal</b><p class="small">Volume que atravessa uma secção por unidade de tempo.</p></div><div class="card"><b>Consumo</b><p class="small">Quantidade de água requerida num intervalo, frequentemente por pessoa e dia.</p></div><div class="card"><b>Carga</b><p class="small">Energia por unidade de peso, representada como altura de fluido.</p></div><div class="card"><b>Perda de carga</b><p class="small">Diminuição de energia mecânica por atrito e acessórios.</p></div><div class="card"><b>Ramal</b><p class="small">Derivação que conduz caudal para outro troço ou aparelho.</p></div><div class="card"><b>Volume útil</b><p class="small">Parcela de volume efectivamente utilizável entre níveis operacionais.</p></div></div><h2>Distinções essenciais</h2><table><tr><th>Comparação</th><th>Diferença</th></tr><tr><td>Caudal / volume</td><td>Rapidez de transporte / quantidade acumulada.</td></tr><tr><td>Pressão / carga</td><td>Força por área [Pa] / energia por peso expressa em altura [m].</td></tr><tr><td>Directo / indirecto</td><td>Alimentação directa da rede / armazenamento intermédio.</td></tr><tr><td>Abastecimento / drenagem</td><td>Fornecimento de água / recolha e encaminhamento de efluentes.</td></tr></table><div class="note">As referências de páginas indicam onde o tema aparece visualmente. A fotografia não permite atribuir com segurança todas as expressões manuscritas; factores e tabelas normativas precisam de confirmação no caderno/aula.</div><button class="btn" onclick="window.print()">Imprimir / guardar esta consulta em PDF</button>` }
+        function formulaCard(f, i) { return `<article class="card formula-item" data-key="${esc((f.name + ' ' + f.expr + ' ' + f.desc + ' ' + f.vars + ' ' + f.use).toLowerCase())}"><div class="eyebrow">${esc(f.name)}</div><div class="formula">${esc(f.expr)}</div><p>${esc(f.desc)}</p><p class="small"><b>Variáveis:</b> ${esc(f.vars)}<br><b>Aplicação:</b> ${esc(f.use)}<br><b>Fonte:</b> ${esc(f.page)}</p></article>` } function filterFormulas() { let q = document.getElementById('formulaSearch').value.toLowerCase(); document.querySelectorAll('.formula-item').forEach(e => e.classList.toggle('hide', !e.dataset.key.includes(q))) }
+        function exam() { let e = exams[examIndex]; return `<div class="eyebrow">Avaliação formativa · três modelos</div><h1 style="font-size:50px">Simulados</h1><p class="lead">Escolhe o modelo. As respostas ficam ocultas até submeter. Pode rever qualquer resposta antes de terminar; nota e desempenho por tópico são guardados neste dispositivo.</p><div class="tabs">${exams.map((x, i) => `<button class="${examIndex === i ? 'active' : ''}" onclick="examIndex=${i};examStart=0;render()">${x.name}</button>`).join('')}</div><div class="card"><div class="row"><span class="pill terr">${e.questions.length} questões</span><span class="pill">${e.min} minutos</span><label class="small">Duração <select id="duration"><option value="${e.min}">${e.min} min</option><option value="${e.min + 15}">${e.min + 15} min</option><option value="${Math.max(15, e.min - 10)}">${Math.max(15, e.min - 10)} min</option></select></label><span id="clock" class="eyebrow"></span></div><p>Assinale opções e escreva valores numéricos. Temporizador inicia ao começar/submeter primeira resposta.</p><button class="btn primary" id="examStartBtn" onclick="startExam()">Começar / iniciar temporizador</button><button class="btn" onclick="resetExam()">Reiniciar respostas</button></div><form id="examForm">${e.questions.map((q, i) => `<div class="card qbox"><div class="row"><span class="pill">QUESTÃO ${i + 1}</span><span class="small">${q.topic} · ${q.num !== undefined ? 'Cálculo' : 'Escolha múltipla'} · 2,5 pontos</span></div><h3>${esc(q.t)}</h3>${q.opts ? q.opts.map((o, j) => `<label><input type="radio" name="q${i}" value="${j}" onchange="startExam()"> ${esc(o)}</label>`).join('') : `<div class="answer"><input type="number" step="any" id="examNum${i}" placeholder="valor" oninput="startExam()"><input id="examUnit${i}" placeholder="unidade" style="width:130px" oninput="startExam()"></div>`}</div>`).join('')}</form><div class="row"><button class="btn primary" onclick="submitExam()">Submeter e corrigir</button><span id="answered" class="small"></span></div><div id="examResult"></div><h2>Resultados anteriores</h2><div class="card">${state.scores.length ? state.scores.slice().reverse().slice(0, 6).map(s => `<p class="small">${esc(s.name)} · ${s.score}% · ${esc(s.when)} · ${esc(s.breakdown)}</p>`).join('') : 'Sem resultados anteriores.'}</div>` }
+        function startExam() { if (!examStart) { let mins = Number(document.getElementById('duration')?.value || exams[examIndex].min); examStart = Date.now() + mins * 60000; if (tick) clearInterval(tick); tick = setInterval(updateClock, 1000) } let e = exams[examIndex]; let n = e.questions.filter((q, i) => q.opts ? document.querySelector(`[name=q${i}]:checked`) : document.getElementById('examNum' + i)?.value !== '').length; let a = document.getElementById('answered'); if (a) a.textContent = `${n}/${e.questions.length} respondidas`; updateClock() } function updateClock() { let c = document.getElementById('clock'); if (!c) return; if (!examStart) { c.textContent = ''; return } let s = Math.max(0, Math.floor((examStart - Date.now()) / 1000)); c.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; if (s === 0) { clearInterval(tick); tick = null; c.textContent = 'Tempo terminado — submete para corrigir.' } } function resetExam() { examStart = 0; if (tick) clearInterval(tick); tick = null; render() } function submitExam() { let e = exams[examIndex], score = 0, by = {}; let review = ''; e.questions.forEach((q, i) => { let ok = false, resp = ''; if (q.opts) { let ans = document.querySelector(`[name=q${i}]:checked`); ok = !!ans && Number(ans.value) === q.a; resp = ans ? `Opção ${Number(ans.value) + 1}` : 'Sem resposta' } else { let n = Number(document.getElementById('examNum' + i).value), u = document.getElementById('examUnit' + i).value.trim().toLowerCase(); ok = Number.isFinite(n) && Math.abs(n - q.num) <= q.tol && u === q.unit.toLowerCase(); resp = `${Number.isFinite(n) ? n : 'Sem resposta'} ${u}` } if (ok) score += 2.5; by[q.topic] ??= { ok: 0, total: 0 }; by[q.topic].total++; if (ok) by[q.topic].ok++; review += `<div class="card"><p class="${ok ? 'correct' : 'wrong'}"><b>Questão ${i + 1}: ${ok ? 'Correcta' : 'Rever'}.</b> ${esc(resp)}</p><p>${esc(q.why)}</p><p class="small">Resposta esperada: ${q.opts ? esc(q.opts[q.a]) : q.num + ' ' + q.unit}</p></div>` }); let breakdown = Object.entries(by).map(([k, v]) => `${k} ${v.ok}/${v.total}`).join('; '); state.scores.push({ name: e.name, score: Math.round(score / (e.questions.length * 2.5) * 100), when: new Date().toLocaleString('pt-PT'), breakdown }); save(); clearInterval(tick); tick = null; document.getElementById('examResult').innerHTML = `<h2>Resultado · ${Math.round(score / (e.questions.length * 2.5) * 100)}%</h2><div class="card"><b>Desempenho por assunto</b><p>${esc(breakdown)}</p><p>Revê os tópicos com resultado inferior a metade e refaz a avaliação noutra sessão.</p></div><h2>Correcção comentada</h2>${review}`; document.getElementById('examResult').scrollIntoView({ behavior: 'smooth' }) }
+        document.querySelectorAll('.nav button').forEach(b => b.onclick = () => nav(b.dataset.page)); render();
+    </script>
+</body>
+
+</html>
+</script>
+</body>
+
+</html>
