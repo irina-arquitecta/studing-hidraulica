@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="pt">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Resolução de Exames · Hidráulica Academy</title>
+    <style>
+        :root {
+            --bg: #f8f6f1;
+            --paper: #fffefa;
+            --ink: #282720;
+            --muted: #77746c;
+            --line: #e6e1d8;
+            --rust: #a24e36;
+            --soft: #f3eee7;
+            --gold: #faf3e2;
+            --green: #426b55;
+            --red: #9b493e
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 17px/1.72 Georgia, 'Times New Roman', serif
+        }
+
+        .top {
+            position: sticky;
+            top: 0;
+            background: #faf8f2ed;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+            padding: 13px max(calc((100vw - 1040px)/2), 20px);
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font: 13px system-ui
+        }
+
+        .top a {
+            color: var(--rust);
+            text-decoration: none
+        }
+
+        .wrap {
+            max-width: 1040px;
+            margin: auto;
+            padding: 45px 24px
+        }
+
+        .eyebrow {
+            font: 11px system-ui;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--rust)
+        }
+
+        h1 {
+            font: clamp(38px, 6vw, 64px)/1.05 Georgia;
+            letter-spacing: -.04em;
+            margin: 12px 0
+        }
+
+        h2 {
+            font: 32px/1.15 Georgia;
+            margin: 42px 0 15px
+        }
+
+        h3 {
+            font: 22px Georgia;
+            margin: 15px 0 8px
+        }
+
+        .lead {
+            font-size: 21px;
+            color: #5e5b53;
+            max-width: 780px
+        }
+
+        .notice,
+        .card {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            padding: 20px;
+            margin: 16px 0
+        }
+
+        .notice {
+            background: var(--gold);
+            font: 14px/1.65 system-ui;
+            border-color: #e8d8ae
+        }
+
+        .card p {
+            margin: 8px 0
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .tag {
+            font: 11px system-ui;
+            background: #eeeae2;
+            border-radius: 99px;
+            padding: 5px 10px;
+            color: #625f57
+        }
+
+        .tag.r {
+            background: #f5e8e1;
+            color: var(--rust)
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        .btn {
+            border: 1px solid #dcd6cc;
+            background: #fffefa;
+            padding: 9px 13px;
+            border-radius: 7px;
+            font: 13px system-ui;
+            color: var(--ink)
+        }
+
+        .btn:hover {
+            border-color: var(--rust);
+            color: var(--rust)
+        }
+
+        details {
+            border-top: 1px solid var(--line);
+            margin-top: 15px;
+            padding-top: 12px
+        }
+
+        summary {
+            cursor: pointer;
+            color: var(--rust);
+            font: 14px system-ui;
+            font-weight: 600
+        }
+
+        .step {
+            padding: 10px 0;
+            border-bottom: 1px solid #eeeae2
+        }
+
+        .step b {
+            display: block;
+            color: var(--rust);
+            font: 11px system-ui;
+            letter-spacing: .08em
+        }
+
+        .equation {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 20px;
+            margin: 12px 0
+        }
+
+        .frac {
+            display: inline-flex;
+            vertical-align: middle;
+            flex-direction: column;
+            text-align: center;
+            line-height: 1.2;
+            font-size: .94em
+        }
+
+        .frac .topnum {
+            border-bottom: 1.4px solid;
+            padding: 0 5px 2px
+        }
+
+        .frac .bottomnum {
+            padding: 2px 5px 0
+        }
+
+        .math {
+            background: var(--soft);
+            border-left: 3px solid var(--rust);
+            padding: 12px 16px;
+            border-radius: 0 7px 7px 0
+        }
+
+        .small {
+            font: 12px/1.6 system-ui;
+            color: var(--muted)
+        }
+
+        input {
+            padding: 9px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            width: 140px
+        }
+
+        select {
+            padding: 9px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: white
+        }
+
+        .feedback {
+            font: 13px system-ui;
+            margin-top: 8px
+        }
+
+        .ok {
+            color: var(--green)
+        }
+
+        .bad {
+            color: var(--red)
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font: 14px/1.5 system-ui;
+            margin: 15px 0
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid var(--line);
+            padding: 9px;
+            text-align: left;
+            vertical-align: top
+        }
+
+        th {
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .toc a {
+            display: inline-block;
+            margin: 4px 12px 4px 0;
+            color: var(--rust);
+            font: 13px system-ui
+        }
+
+        .footer {
+            border-top: 1px solid var(--line);
+            padding: 25px;
+            text-align: center;
+            font: 12px system-ui;
+            color: var(--muted)
+        }
+
+        @media(max-width:650px) {
+            .wrap {
+                padding: 30px 16px
+            }
+
+            .top {
+                padding: 12px 15px
+            }
+
+            h2 {
+                font-size: 28px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="top"><b>HIDRÁULICA ACADEMY · RESOLUÇÃO DE EXAMES</b><a href="index.html">← Voltar ao curso</a>
+    </header>
+    <main class="wrap">
+        <div class="eyebrow">Caderno interactivo · quatro páginas de prova</div>
+        <h1>Exames resolvidos,<br>com rigor e ressalvas.</h1>
+        <p class="lead">Resolução detalhada dos enunciados legíveis no anexo. Cada resposta separa o que é determinável
+            do que depende de ábacos, tabelas ou critérios ausentes na fotografia.</p>
+
+
+        <nav class="toc">
+            <a href="Provas_hidraulica.pdf" target="_blank"> Folheto de exercícios </a> <br>
+            <a href="#examA">Exame 1 · biblioteca</a><a href="#examB">Exame 2 · variante B</a><a
+                href="#examC">Exame 3 · incêndio e rede</a><a href="#examD">Exame 4 · shopping</a><a
+                href="#formula">Relações e lacunas</a>
+            </nav>
+        <section id="examA">
+            <h2>Exame 1 · Biblioteca, reservação e ramal sanitário</h2>
+            <p class="small">Página 1 do anexo. Dados legíveis: área 3 201 m²; ocupação 5,5 m²/pessoa; consumo 50
+                L/(pessoa·dia); rede sem interrupção prevista.</p>
+            <article class="card"><span class="tag">Prática 1a · população e procura</span>
+                <h3>Calcular população e consumo diário</h3>
+                <p><b>Dados:</b> A=3 201 m²; r=5,5 m²/pessoa; q=50 L/(pessoa·dia).</p>
+                <div class="equation">N = <span class="frac"><span class="topnum">3 201 m²</span><span
+                            class="bottomnum">5,5 m²/pessoa</span></span> = 582 pessoas</div>
+                <div class="equation">V<sub>d</sub> = 582 × 50 = 29 100 L/dia = 29,1 m³/dia</div>
+                <div class="equation">Q<sub>m</sub> = <span class="frac"><span class="topnum">29,1 m³</span><span
+                            class="bottomnum">86 400 s</span></span> = 0,0003368 m³/s = 0,337 L/s</div>
+                <details>
+                    <summary>Ver resolução passo a passo</summary>
+                    <div class="step"><b>1 · POPULAÇÃO</b>3 201÷5,5=582. A unidade m² divide-se por m²/pessoa, restando
+                        pessoas.</div>
+                    <div class="step"><b>2 · CONSUMO DIÁRIO</b>582 pessoas×50 L/(pessoa·dia)=29 100 L/dia. Pessoas
+                        cancelam-se.</div>
+                    <div class="step"><b>3 · CONVERSÃO SI</b>29 100 L/dia÷1000=29,1 m³/dia.</div>
+                    <div class="step"><b>4 · CAUDAL MÉDIO</b>29,1÷86 400=0,0003368056 m³/s=0,3368 L/s. Isto é a média
+                        diária, não o caudal de ponta.</div>
+                </details>
+            </article>
+            <article class="card"><span class="tag">Prática 1a · RI, RS e RTI</span>
+                <h3>Volume de reservação</h3>
+                <p>Como o enunciado elimina a necessidade de reserva por interrupção para limpeza/manutenção, a parcela
+                    de autonomia por esse motivo é zero. Não ficam determinados a capacidade total RI/RS, a divisão
+                    entre células nem a reserva técnica de incêndio: falta a regra de dimensionamento.</p>
+                <div class="math">
+                    <div class="equation">V<sub>consumo, manutenção</sub> = 0 m³ (condição expressa no enunciado)</div>
+                </div>
+                <details>
+                    <summary>Ver cenários possíveis — não assumir sem confirmar</summary>
+                    <p>Se o critério da cadeira fosse 1 dia de autonomia e divisão RI=⅓, RS=⅔, usando 29,1 m³/dia
+                        resultaria RI=9,7 m³ e RS=19,4 m³. É apenas cálculo condicional: o enunciado não fornece essa
+                        regra nem o critério de RTI. A RTI deve vir do regulamento/critério específico.</p>
+                </details>
+            </article>
+            <article class="card"><span class="tag">Prática 1b · ligação predial</span>
+                <h3>Diâmetros do ramal, cavalete e alimentador</h3>
+                <p>Dados calculáveis: caudal médio =0,337 L/s. O diâmetro de projecto não é único sem fórmula prescrita,
+                    caudal de ponta, pressão disponível, comprimento, material e ábaco/tabela de selecção. A prova
+                    refere “usando a fórmula”, mas a fórmula não está impressa no anexo.</p>
+                <details>
+                    <summary>Procedimento para concluir quando houver a fórmula/ábaco</summary>
+                    <p>Determinar o caudal de dimensionamento indicado pelo método (não substituir automaticamente pelo
+                        médio); aplicar fórmula com unidades compatíveis; escolher diâmetro comercial pelo ábaco;
+                        verificar velocidade, perdas e pressão residual. Diferentes métodos podem dar dimensões
+                        distintas.</p>
+                </details>
+            </article>
+            <article class="card"><span class="tag">Prática 1c · ramal de banheiro</span>
+                <h3>Somatório dos pesos dos aparelhos</h3>
+                <p>Vaso com válvula de descarga=40; lavatório=0,50; bidé=0,10; banheira=1,0; chuveiro=0,50.</p>
+                <div class="equation">ΣP = 40 + 0,50 + 0,10 + 1,0 + 0,50 = 42,10</div>
+                <p>ΣP=42,10 unidades de peso, assumindo um de cada aparelho. O diâmetro final depende da relação de
+                    conversão/ábaco não anexado. Não converter pesos em L/s sem o método.</p>
+                <details>
+                    <summary>Ver a lógica</summary>
+                    <div class="step"><b>1</b>Somar cada aparelho uma vez porque a questão pede um banheiro com os
+                        aparelhos listados.</div>
+                    <div class="step"><b>2</b>Usar ΣP no ábaco de unidades de descarga/pesos relativos da cadeira.</div>
+                    <div class="step"><b>3</b>Seleccionar diâmetro comercial e verificar pressão/velocidade conforme
+                        método.</div>
+                </details>
+            </article>
+        </section>
+        <section id="examB">
+            <h2>Exame 2 · Variante B (2024–2025)</h2>
+            <p class="small">Página 2. Repete parte teórica e exercício da biblioteca com área de 2 497 m²; demais dados
+                iguais. Figura numerada não apresenta legenda suficientemente nítida.</p>
+            <article class="card"><span class="tag">Teórica 1 · figura</span>
+                <h3>Legenda do desenho</h3>
+                <p>O croqui parece representar peças de instalação sanitária e ramais, mas números e setas não permitem
+                    identificar cada elemento com segurança. Não atribuo legenda especulativa. É necessária fotografia
+                    mais nítida ou lista de opções da legenda.</p>
+            </article>
+            <article class="card"><span class="tag">Teórica 2 · sistema indirecto</span>
+                <h3>Três subsistemas, vantagens e desvantagens</h3>
+                <details>
+                    <summary>Resposta desenvolvida (confirmar nomenclatura usada pelo docente)</summary>
+                    <p><b>Reservatório superior alimentado pela rede:</b> rede pública enche tanque; distribuição por
+                        gravidade. Vantagens: simplicidade e reserva; limites: exige pressão pública suficiente para
+                        enchimento e estrutura elevada.</p>
+                    <p><b>Reservatório inferior com bombeamento para superior:</b> armazenamento baixo e bomba de
+                        recalque. Vantagens: funciona com rede fraca/intermitente; desvantagens: energia, manutenção e
+                        equipamento.</p>
+                    <p><b>Sistema pressurizado/hidropneumático:</b> bombas e vaso pressurizam a distribuição. Vantagens:
+                        dispensa tanque elevado; desvantagens: depende de energia/controlo/manutenção. A designação
+                        exacta dos três casos depende da classificação ensinada na cadeira.</p>
+                </details>
+            </article>
+            <article class="card"><span class="tag">Teórica 3 · ligações directas/indirectas</span>
+                <h3>Execução e ligação em carga</h3>
+                <details>
+                    <summary>Resposta desenvolvida</summary>
+                    <p><b>Directa:</b> ramal predial liga a rede pública à instalação/medidor sem reservação intermédia
+                        no percurso de alimentação considerado. <b>Indirecta:</b> rede pública alimenta reservatório ou
+                        elemento intermédio; distribuição interna parte desse sistema.</p>
+                    <p><b>Em carga</b> é efectuar derivação numa conduta cheia e pressurizada, normalmente com
+                        equipamento de tomada em carga, sem despressurizar a rede. É uma operação sujeita à autorização
+                        e procedimento da entidade gestora; não é garantida apenas por haver pressão média recomendada.
+                    </p>
+                </details>
+            </article>
+            <article class="card"><span class="tag">Teórica 4 · esgotos sanitários</span>
+                <h3>Função, requisitos e ventilação</h3>
+                <details>
+                    <summary>Resposta completa</summary>
+                    <p>O sistema recolhe e conduz efluentes dos aparelhos até à rede pública/tratamento, de modo
+                        estanque, higiénico e sem retorno de odores, gases ou contaminantes.</p>
+                    <p><b>Quatro requisitos funcionais:</b> estanquidade; escoamento sem obstruções/deposição; impedir
+                        entrada de gases mediante fechos hídricos e ventilação; permitir inspecção/manutenção. A
+                        formulação pode variar com a norma adoptada.</p>
+                    <p><b>Ventilação:</b> comunica a rede com a atmosfera, equaliza pressões e protege os sifões contra
+                        sifonagem/expulsão do fecho hídrico. Pode ser primária (prolongamento da coluna de queda) e
+                        secundária (ramal/coluna auxiliar quando necessária).</p>
+                </details>
+            </article>
+            <article class="card"><span class="tag">Teórica 5 · águas pluviais</span>
+                <h3>Colecta e diferença entre pluvial e fluvial</h3>
+                <details>
+                    <summary>Resposta completa</summary>
+                    <p>Chuva em coberturas é conduzida por pendentes a caleiras/ralos, depois por tubos de queda e
+                        colectores para destino seguro, infiltração ou reaproveitamento conforme projecto.
+                        Dimensionamento requer área de contribuição e intensidade de precipitação, segundo norma.</p>
+                    <p><b>Pluvial</b> refere-se a precipitação/chuva; <b>fluvial</b> a rios ou águas de cursos fluviais.
+                        Não são sinónimos. Rede pluvial deve separar-se da sanitária excepto sistema combinado
+                        regulamentado.</p>
+                </details>
+            </article>
+            <article class="card"><span class="tag">Prática · biblioteca</span>
+                <h3>População e consumo médio</h3>
+                <div class="equation">N = <span class="frac"><span class="topnum">2 497</span><span
+                            class="bottomnum">5,5</span></span> = 454 pessoas</div>
+                <div class="equation">V<sub>d</sub> = 454×50 = 22 700 L/dia = 22,7 m³/dia</div>
+                <div class="equation">Q<sub>m</sub> = <span class="frac"><span class="topnum">22,7 m³</span><span
+                            class="bottomnum">86 400 s</span></span> = 0,0002627 m³/s = 0,2627 L/s</div>
+                <p>Autonomia de manutenção explicitamente não necessária. RI/RS/RTI e diâmetros dependem das
+                    convenções/tabelas não anexadas.</p>
+            </article>
+        </section>
+        <section id="examC">
+            <h2>Exame 3 · Prova especial (2025–2026)</h2>
+            <p class="small">Página 3. Inclui um reservatório cilíndrico, incêndio, abastecimento e colunas AB/CD. A
+                fotografia dá D=5,60 m, altura total=2,00 m e uma folga/reserva para extravasor de 5 cm.</p>
+            <div class="card"><span class="tag">Questão 1d</span>
+                <h3>Reserva técnica de incêndio — reservatório cilíndrico</h3>
+                <p><b>Geometria lida:</b> D=5,60 m; H=2,00 m; zona superior de 5 cm reservada ao extravasor. O enunciado
+                    não informa a altura/volume exigido para RTI nem se “5 cm” significa volume de água para RTI ou
+                    bordo livre até ao extravasor. É essencial não confundir essas coisas.</p>
+                <details>
+                    <summary>Resolução geométrica condicionada aos 5 cm</summary>
+                    <p>Raio: r=D/2=2,80 m. Área da base:</p>
+                    <div class="equation">A = πr² = π(2,80 m)² = 24,630 m²</div>
+                    <p>Se 5 cm for a <b>altura da faixa livre</b> abaixo do extravasor, o volume geométrico dessa faixa
+                        é:</p>
+                    <div class="equation">V<sub>5 cm</sub> = πr²h = π(2,80)²(0,05) = 1,2315 m³ ≈ 1 232 L</div>
+                    <p>Volume cilíndrico total a H=2,00 m:</p>
+                    <div class="equation">V<sub>total</sub> = π(2,80)²(2,00) = 49,260 m³ ≈ 49 260 L</div>
+                    <p>Volume até 1,95 m, se 5 cm é bordo livre: 49,260−1,2315=<b>48,028 m³</b>. Estes são volumes
+                        geométricos. Nenhum deles, por si só, é a RTI prescrita.</p>
+                    <p><b>Conclusão:</b> RTI regulamentar não é determinável com os dados legíveis. Para uma resposta
+                        definitiva é preciso o critério (p.ex., volume fixo, duração/caudal de incêndio ou percentagem)
+                        e esclarecer o significado dos 5 cm.</p>
+                </details>
+            </div>
+            <div class="card"><span class="tag">Questão 1e</span>
+                <h3>Diâmetro do alimentador predial para consumo “100 vezes mais”</h3>
+                <p>A imagem diz “se o consumo predial diário for 100 vezes mais”, mas não identifica claramente a
+                    referência da comparação nem fornece a fórmula/ábaco do alimentador. Mesmo se se assumir que o
+                    consumo se multiplica por 100, o diâmetro não pode ser multiplicado automaticamente por 100: depende
+                    da equação e velocidade/perdas.</p>
+                <details>
+                    <summary>Cenário condicional: 100 vezes o volume-base do tanque</summary>
+                    <p>Se, e somente se, a intenção era consumo diário igual a 100 vezes a capacidade total calculada de
+                        49,260 m³, então Vd=4 926 m³/dia e Qm=4926/86400=<b>0,0570 m³/s = 57,0 L/s</b>. O diâmetro ainda
+                        requer fórmula/ábaco e critério de velocidade. Esta interpretação não está explicitamente
+                        sustentada pelo enunciado; não deve ser apresentada como resposta certa.</p>
+                </details>
+            </div>
+            <div class="card"><span class="tag">Questão 1f</span>
+                <h3>Ligações à rede pública e execução em carga</h3>
+                <details>
+                    <summary>Resposta desenvolvida</summary>
+                    <p>As ligações prediais podem ser directas — derivação da rede pública para o ramal predial/medição
+                        — ou indirectas, com reservação/elemento intermédio. “Em carga” é executar uma tomada numa
+                        conduta que permanece cheia e pressurizada, mediante equipamento próprio e autorização da
+                        entidade gestora; requer condições de pressão, material e procedimento seguro. Não se deve
+                        afirmar que toda ligação directa pode sempre ser feita em carga: a possibilidade depende da
+                        tubagem, da concessionária e do método aprovado.</p>
+                </details>
+            </div>
+            <div class="card"><span class="tag">Questões 2–4</span>
+                <h3>Redes de combate a incêndio; água de serviço dos bombeiros; fogo vs incêndio</h3>
+                <details>
+                    <summary>Respostas desenvolvidas</summary>
+                    <p><b>Dois tipos de redes de combate:</b> a classificação usual em edifícios distingue rede de
+                        mangotinhos/hidrantes (uso por ocupantes treinados e/ou bombeiros, conforme sistema) e rede de
+                        sprinklers (extinção automática). Alguns programas, contudo, classificam como rede pública
+                        exterior de hidrantes e rede predial privada. O enunciado não fornece a nomenclatura leccionada;
+                        confirme os dois termos esperados.</p>
+                    <p><b>Meios operacionais e reserva dos bombeiros:</b> viaturas e equipas utilizam hidrantes/colunas
+                        secas ou húmidas e pontos de tomada de água próprios. A rede de hidrantes é normalmente a de
+                        operação dos bombeiros; a reserva de incêndio deve manter volume exclusivo e tomada compatível
+                        com o sistema. A resposta exacta depende do sistema mostrado nas aulas.</p>
+                    <p><b>Fogo vs incêndio:</b> fogo é combustão controlada, confinada e utilizada para uma finalidade;
+                        incêndio é fogo não controlado, que se propaga e ameaça pessoas, bens ou ambiente. A diferença
+                        principal é controlo e consequências.</p>
+                </details>
+            </div>
+            <div class="card"><span class="tag">Distribuição interna a/b</span>
+                <h3>Colunas AB/CD; diâmetros e perda de carga</h3>
+                <p>O esquema mostra reservatório elevado, coluna AB e CD, chuveiro, lavatório, bidé e vaso sanitário com
+                    válvula de descarga. O texto fornece comprimentos 11,20 m e 11,90 m em PVC. Não se observam caudais
+                    de projecto, pesos/unidades atribuídos aos aparelhos nesta questão, cotas/pressões de referência,
+                    ábaco/tabela, nem a edição do método para perda. Portanto, <b>diâmetros e perdas não são unicamente
+                        determináveis</b> a partir da fotografia.</p>
+                <details>
+                    <summary>Procedimento exacto a aplicar quando forem fornecidos dados</summary>
+                    <div class="step"><b>1 · CAUDAL POR TROÇO</b>Somar pesos dos aparelhos a jusante de cada secção e
+                        converter para caudal pela tabela/método ensinado.</div>
+                    <div class="step"><b>2 · DIÂMETRO</b>Usar o ábaco de tubagens em PVC com caudal e critério de
+                        velocidade/perda; escolher diâmetro comercial.</div>
+                    <div class="step"><b>3 · PERDA DISTRIBUÍDA</b>Aplicar a fórmula/tabela do curso com comprimento
+                        equivalente ou real, conforme prescrito, e somar perdas localizadas se solicitado.</div>
+                    <div class="step"><b>4 · COMPARAR</b>Verificar a perda total e pressão residual em cada coluna
+                        contra carga disponível. Comprimento sozinho não define perda: depende fortemente de Q, D e
+                        rugosidade.</div>
+                    <p>Com apenas L<sub>AB</sub>=11,20 m e L<sub>CD</sub>=11,90 m, é impossível obter perdas numéricas
+                        defensáveis.</p>
+                </details>
+            </div>
+        </section>
+        <section id="examD">
+            <h2>Exame 4 · Prova especial (2025–2026) — Shopping Kero</h2>
+            <p class="small">Página 4. Área comercial 6 500 m²; ocupação 5,0 m²/pessoa; q=50 L/(pessoa·dia); 2 dias de
+                reserva por manutenção. Pede RTI por percentagem e ábaco para diâmetros.</p>
+            <div class="card"><span class="tag">Teórica 1</span>
+                <h3>Divisão das instalações hidráulicas e sanitárias</h3>
+                <details>
+                    <summary>Resposta modelo</summary>
+                    <p><b>Abastecimento de água fria:</b> captação/entrada, medição, armazenamento (quando previsto),
+                        distribuição e aparelhos; fornece água em quantidade, qualidade, caudal e pressão adequados.</p>
+                    <p><b>Água quente:</b> produção/aquecimento, armazenamento eventual e distribuição de água aquecida
+                        a aparelhos; inclui controlo de temperatura e isolamento.</p>
+                    <p><b>Esgotos sanitários:</b> recolha de efluentes dos aparelhos, fechos hídricos, ramais, tubos de
+                        queda, colectores e ventilação até rede/tratamento.</p>
+                    <p><b>Águas pluviais:</b> recolha da chuva em cobertura/terraços e condução por caleiras, ralos,
+                        tubos de queda e colectores para destino seguro ou aproveitamento. Sistemas devem ser estanques,
+                        acessíveis e não causar contaminação/inundação.</p>
+                </details>
+            </div>
+            <div class="card"><span class="tag">Teórica 2</span>
+                <h3>Sifão na rede de esgoto: causa e localização</h3>
+                <details>
+                    <summary>Resposta modelo</summary>
+                    <p>O sifão (fecho hídrico) mantém uma lâmina de água no seu corpo após a descarga. Essa barreira
+                        impede a entrada de gases, odores e vectores da rede de esgoto no compartimento. Instala-se
+                        junto ao aparelho, entre a saída do aparelho e o ramal de descarga; alguns aparelhos têm sifão
+                        incorporado (p.ex., lavatório). Não deve haver dois fechos em série sem justificação, pois podem
+                        prejudicar o escoamento. A ventilação protege o fecho contra sifonagem/pressões.</p>
+                </details>
+            </div>
+            <div class="card"><span class="tag">Teórica 3</span>
+                <h3>Células de reservatório e separação da RTI</h3>
+                <details>
+                    <summary>Resposta modelo</summary>
+                    <p>Dividir o reservatório em células permite limpeza/manutenção de uma célula enquanto a outra
+                        permanece em serviço, reduzindo interrupções e aumentando flexibilidade operacional. A
+                        compartimentação evita que o volume de incêndio seja consumido pelo abastecimento diário: RTI é
+                        volume exclusivo, claramente delimitado e com captação de incêndio posicionada para preservar
+                        essa reserva. A geometria e cota de tomada devem garantir que o volume de serviço não esvazie a
+                        reserva. O número de células e níveis mínimos dependem da norma/projecto.</p>
+                </details>
+            </div>
+            <div class="card"><span class="tag">Teórica 4</span>
+                <h3>Parecer técnico: residência sem ventilação de esgoto</h3>
+                <details>
+                    <summary>Resposta em quatro linhas</summary>
+                    <p>A ausência de ventilação pode provocar depressões/sobrepressões nos ramais e sifonagem ou
+                        expulsão do fecho hídrico. Com a perda do fecho, gases e odores do esgoto podem entrar nos
+                        compartimentos, além de ruído e escoamento irregular. Recomenda-se instalar ventilação primária
+                        e, se o cálculo exigir, ventilação secundária, conforme norma e projecto. A solução deve ser
+                        inspeccionada por técnico habilitado antes da utilização.</p>
+                </details>
+            </div>
+            <article class="card">
+                <div class="row"><span class="tag">Prática 1a</span><span class="tag r">Consumo diário total +
+                        autonomia</span></div>
+                <h3>População e volume para dois dias</h3>
+                <p><b>Dados:</b> A=6500 m²; 5,0 m²/pessoa; q=50 L/(p·dia); T=2 dias.</p>
+                <div class="equation">N = <span class="frac"><span class="topnum">6500 m²</span><span
+                            class="bottomnum">5,0 m²/pessoa</span></span> = 1300 pessoas</div>
+                <div class="equation">V<sub>d</sub> = 1300 × 50 = 65 000 L/dia = 65 m³/dia</div>
+                <div class="equation">V<sub>2 dias</sub> = 65 × 2 = 130 m³ = 130 000 L</div>
+                <details>
+                    <summary>Ver passos, fracção e verificação</summary>
+                    <div class="step"><b>1 · POPULAÇÃO</b>N=6500/5=1300 pessoas.</div>
+                    <div class="step"><b>2 · CONSUMO DIÁRIO</b>1300×50=65 000 L/dia. Em m³/dia: 65 000/1000=65 m³/dia.
+                    </div>
+                    <div class="step"><b>3 · AUTONOMIA</b>V=65 m³/dia×2 dias=130 m³.</div>
+                    <p><b>Dimensão:</b> (m³/dia)×dia=m³. Este volume é a reserva de consumo de dois dias, antes da RTI.
+                    </p>
+                </details>
+            </article>
+            <article class="card">
+                <div class="row"><span class="tag">Prática 1a/RTI</span><span class="tag r">Parcela percentual
+                        omitida</span></div>
+                <h3>Reserva Técnica de Incêndio</h3>
+                <p>O enunciado afirma “não esquecer que o RTI é calculado por percentagem”, mas a fotografia <b>não
+                        mostra qual percentagem</b>. Logo não existe valor único correcto da RTI sem a percentagem
+                    estabelecida pelo professor/regulamento.</p>
+                <div class="math">
+                    <div class="equation">V<sub>RTI</sub> = <span class="frac"><span class="topnum">p</span><span
+                                class="bottomnum">100</span></span> × V<sub>base</sub></div>
+                </div>
+                <p>Se a base prescrita for o volume de autonomia, então V<sub>RTI</sub>=1,30p m³, onde p é o valor
+                    percentual numérico. Exemplo meramente ilustrativo: p=20% daria 26 m³; <b>20% não está indicado na
+                        prova</b>, portanto não adoptar sem confirmação. Volume total de reservação nesse cenário
+                    =130+26=156 m³.</p>
+                <details>
+                    <summary>Fórmula em fracção e variáveis</summary>
+                    <p>Percentagem p% significa p dividido por 100. O cálculo requer saber também se a percentagem
+                        incide sobre consumo diário (65 m³), autonomia de dois dias (130 m³) ou outra base do método.
+                        Confirme base e p antes de fechar resultado.</p>
+                </details>
+            </article>
+            <article class="card">
+                <div class="row"><span class="tag">Prática 1b</span><span class="tag r">Alimentador predial</span></div>
+                <h3>Diâmetro pela fórmula indicada</h3>
+                <p>Falta no anexo a “fórmula” da cadeira, além da pressão disponível, material/ábaco e critério de
+                    caudal de dimensionamento. O único caudal que se pode calcular é o médio diário:</p>
+                <div class="equation">Q<sub>m</sub> = <span class="frac"><span class="topnum">65 m³</span><span
+                            class="bottomnum">86 400 s</span></span> = 0,0007523 m³/s = 0,7523 L/s</div>
+                <p>Não apresentar um diâmetro final como certo. O dimensionamento pode usar caudal de ponta e
+                    fórmula/ábaco específicos; usar Qm sem esse critério pode subdimensionar.</p>
+            </article>
+            <article class="card">
+                <div class="row"><span class="tag">Prática 1c</span><span class="tag r">Reservatórios RI/RS</span></div>
+                <h3>Capacidade inferior e superior</h3>
+                <p>Volume de consumo para 2 dias, já determinado: <b>130 m³</b>. Para dividir entre RI e RS falta a
+                    proporção prescrita. Se a regra do curso for RI=⅓ e RS=⅔ do volume de consumo, então RI=43⅓ m³ e
+                    RS=86⅔ m³ — <b>condicional</b>, não demonstrado pela prova. Ainda falta RTI e saber se fica no RI,
+                    RS ou compartimento dedicado. Não somar/distribuir sem a regra dada.</p>
+            </article>
+            <article class="card">
+                <div class="row"><span class="tag">Prática 1d</span><span class="tag r">Ramal dos aparelhos: soma dos
+                        pesos</span></div>
+                <h3>Determinar ΣP e identificar o limite</h3>
+                <table>
+                    <tr>
+                        <th>Aparelho</th>
+                        <th>Quantidade</th>
+                        <th>Peso unitário</th>
+                        <th>Parcela</th>
+                    </tr>
+                    <tr>
+                        <td>Vaso sanitário com caixa</td>
+                        <td>5</td>
+                        <td>0,30</td>
+                        <td>1,50</td>
+                    </tr>
+                    <tr>
+                        <td>Lavatório</td>
+                        <td>5</td>
+                        <td>0,50</td>
+                        <td>2,50</td>
+                    </tr>
+                    <tr>
+                        <td>Bidé</td>
+                        <td>1</td>
+                        <td>0,10</td>
+                        <td>0,10</td>
+                    </tr>
+                    <tr>
+                        <td>Banheira</td>
+                        <td>1</td>
+                        <td>1,00</td>
+                        <td>1,00</td>
+                    </tr>
+                    <tr>
+                        <td>Chuveiro</td>
+                        <td>10</td>
+                        <td>0,50</td>
+                        <td>5,00</td>
+                    </tr>
+                    <tr>
+                        <td>Lava-louça</td>
+                        <td>1</td>
+                        <td>0,70</td>
+                        <td>0,70</td>
+                    </tr>
+                    <tr>
+                        <td>Torneira de serviço</td>
+                        <td>1</td>
+                        <td>0,70</td>
+                        <td>0,70</td>
+                    </tr>
+                    <tr>
+                        <th colspan="3">ΣP total</th>
+                        <th>11,50</th>
+                    </tr>
+                </table>
+                <p><b>Resultado determinável:</b> peso total 11,50 (unidades relativas, conforme tabela da prova). Para
+                    obter caudal/diâmetro, falta relação de conversão ou ábaco. Não confundir soma de pesos com L/s.</p>
+                <details>
+                    <summary>Resolução aritmética</summary>
+                    <div class="equation">ΣP = 5(0,30) + 5(0,50) + 1(0,10) + 1(1,00) + 10(0,50) + 0,70 + 0,70</div>
+                    <div class="equation">ΣP = 1,50 + 2,50 + 0,10 + 1,00 + 5,00 + 0,70 + 0,70 = 11,50</div>
+                    <p>Com ΣP, consultar ábaco/tabela de pesos relativos da cadeira para caudal provável e seleccionar
+                        diâmetro do ramal. A tabela não veio no anexo.</p>
+                </details>
+            </article>
+        </section>
+        <section id="formula">
+            <h2>Relações de cálculo e lista exacta do que falta</h2>
+            <div class="card">
+                <h3>Relações que podem ser verificadas com os dados visíveis</h3>
+                <div class="equation">N = <span class="frac"><span class="topnum">Área total (m²)</span><span
+                            class="bottomnum">Área ocupada por pessoa (m²/pessoa)</span></span></div>
+                <div class="equation">V<sub>d</sub> = N × q</div>
+                <div class="equation">Q<sub>m</sub> = <span class="frac"><span class="topnum">V<sub>d</sub></span><span
+                            class="bottomnum">86 400 s/dia</span></span></div>
+                <div class="equation">V<sub>autonomia</sub> = V<sub>d</sub> × número de dias</div>
+                <div class="equation">V<sub>cilindro</sub> = π <span class="frac"><span class="topnum">D²</span><span
+                            class="bottomnum">4</span></span> H</div>
+                <div class="equation">ΣP = Σ (quantidade × peso unitário)</div>
+                <div class="equation">V<sub>RTI</sub> = <span class="frac"><span class="topnum">p</span><span
+                            class="bottomnum">100</span></span> V<sub>base</sub></div>
+            </div>
+            <div class="notice"><b>Para fechar todas as respostas numéricas sem ressalvas, falta anexar:</b><br>1)
+                fórmula exacta de dimensionamento do ramal/cavalete/alimentador e unidades; 2) ábaco/tabela de diâmetros
+                e comprimentos equivalentes; 3) percentagem e base de cálculo da RTI; 4) regra de repartição RI/RS e
+                reserva de manutenção; 5) caudais/pesos e pressão/cotas para as colunas AB/CD; 6) imagem nítida da
+                legenda do croqui numerado. Sem estes dados, valores finais seriam suposições, não soluções “sem sobra
+                de dúvidas”.</div>
+        </section>
+    </main>
+    <footer class="footer">Resolução baseada exclusivamente nos enunciados legíveis do anexo. Itens condicionais estão
+        assinalados; confirme as convenções com o docente.</footer>
+    <script>document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => { if (d.open) d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }));</script>
+</body>
+
+</html>
